@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="contact-container">
+    <h2>Contact Us</h2>
+
+    <p class="contact-intro">
+        Have a question, suggestion, or need support?  
+        Our team is here to help you. Reach out anytime.
+    </p>
+
+    <p class="contact-email">
+        📧 <strong>support@todoapp.com</strong>
+    </p>
+
+    <form method="post" class="contact-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn-submit">
+            Send Message
+        </button>
+    </form>
+</div>
+
+{% endblock %}

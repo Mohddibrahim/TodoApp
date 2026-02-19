@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="task-detail-container">
+    <h2>Task Details</h2>
+
+    <div class="task-detail-card">
+        <h4 class="task-title">
+            {{ detail.title }}
+        </h4>
+
+        <p class="task-description">
+            {{ detail.description }}
+        </p>
+
+        <div class="task-detail-actions">
+            <a href="{% url 'task-update' detail.id %}" class="btn btn-primary">
+                Edit
+            </a>
+            <a href="{% url 'delete-list' detail.id %}" class="btn btn-danger">
+                Delete
+            </a>
+            <a href="{% url 'task-list' %}" class="btn btn-outline-secondary">
+                Back
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

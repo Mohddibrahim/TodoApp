@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="task-form-container">
+    <h2>
+        {% if form.instance.pk %}
+            Edit Task
+        {% else %}
+            Add New Task
+        {% endif %}
+    </h2>
+
+    <p class="task-form-subtitle">
+        {% if form.instance.pk %}
+            Update your task details below.
+        {% else %}
+            Add a new task to stay organized.
+        {% endif %}
+    </p>
+
+    <form method="post" class="task-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        
+            <button type="submit" class="btn btn-primary">
+                Save Task
+            </button>
+
+            <a href="{% url 'task-list' %}" class="btn btn-outline-secondary">
+                Cancel
+            </a>
+        
+    </form>
+</div>
+
+{% endblock %}
